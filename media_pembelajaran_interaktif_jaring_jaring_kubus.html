@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Jaring-Jaring Kubus - AMINUDIN, S.Pd.I</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+        }
+        .kids-font {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Custom scrollbar for left content column */
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.3);
+            border-radius: 999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.6);
+        }
+        /* Responsive 16:9 aspect ratio container */
+        .mockup-container {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            max-width: 1400px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Container Utama Mockup 16:9 -->
+    <div class="mockup-container bg-slate-900 rounded-3xl border border-slate-700/50 shadow-2xl overflow-hidden flex flex-col relative">
+        
+        <!-- Header Utama (Identitas Sekolah & Penyusun) -->
+        <header class="bg-slate-950/80 border-b border-slate-800 px-6 py-3.5 flex items-center justify-between shrink-0 relative z-10">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-tr from-indigo-500 to-pink-500 p-2 rounded-xl text-white shadow-lg shadow-indigo-500/20">
+                    <i class="fa-solid fa-cube text-xl animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="text-white font-bold text-lg kids-font tracking-wide">JARING-JARING KUBUS INTERAKTIF</h1>
+                    <p class="text-xs text-indigo-300">Matematika Kelas V SD • Fase C</p>
+                </div>
+            </div>
+            
+            <div class="text-right hidden sm:block">
+                <p class="text-xs text-slate-400">Penyusun:</p>
+                <p class="text-sm font-bold text-slate-200"><span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-400">AMINUDIN, S.Pd.I</span></p>
+                <p class="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">SMAN 1 SINDANG</p>
+            </div>
+        </header>
+
+        <!-- Area Konten (Dibagi 50% Kiri, 50% Kanan) -->
+        <main class="flex-1 flex overflow-hidden">
+            
+            <!-- SEPARUH KIRI: Menu Navigasi, Tujuan, Materi, & Evaluasi -->
+            <section class="w-1/2 flex flex-col border-r border-slate-800 bg-slate-900/50 relative">
+                
+                <!-- Tab Menu Navigasi -->
+                <div class="flex border-b border-slate-800/80 p-3 gap-2 bg-slate-950/20">
+                    <button onclick="switchTab('tujuan')" id="tab-tujuan" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 bg-indigo-600 text-white shadow-md shadow-indigo-600/20">
+                        <i class="fa-solid fa-star text-xs"></i>
+                        <span>Tujuan</span>
+                    </button>
+                    <button onclick="switchTab('materi')" id="tab-materi" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 bg-slate-800 text-slate-400 hover:text-slate-200">
+                        <i class="fa-solid fa-book-open text-xs"></i>
+                        <span>Materi</span>
+                    </button>
+                    <button onclick="switchTab('evaluasi')" id="tab-evaluasi" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 bg-slate-800 text-slate-400 hover:text-slate-200">
+                        <i class="fa-solid fa-graduation-cap text-xs"></i>
+                        <span>Evaluasi</span>
+                    </button>
+                </div>
+
+                <!-- Konten Scrollable -->
+                <div class="flex-1 overflow-y-auto p-6 custom-scroll">
+                    
+                    <!-- 1. TUJUAN PEMBELAJARAN -->
+                    <div id="panel-tujuan" class="space-y-5">
+                        <div class="bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border border-indigo-500/20 rounded-2xl p-5">
+                            <h3 class="text-base font-bold text-white kids-font flex items-center gap-2 mb-2">
+                                <i class="fa-solid fa-circle-info text-indigo-400"></i> Apa yang Akan Kita Pelajari?
+                            </h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Melalui media pembelajaran interaktif berbasis 3D AR ini, kamu akan diajak menjelajahi konsep bentuk jaring-jaring kubus secara langsung dengan memutar objek secara spasial!
+                            </p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Capaian Pembelajaran (CP):</h4>
+                            
+                            <div class="flex items-start gap-3 bg-slate-800/40 p-4 rounded-xl border border-slate-800">
+                                <span class="bg-indigo-500/10 text-indigo-400 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0">1</span>
+                                <p class="text-sm text-slate-300">
+                                    <strong class="text-white">Memahami Sifat Kubus:</strong> Mengidentifikasi jumlah sisi, rusuk, dan titik sudut bangun ruang kubus.
+                                </p>
+                            </div>
+
+                            <div class="flex items-start gap-3 bg-slate-800/40 p-4 rounded-xl border border-slate-800">
+                                <span class="bg-pink-500/10 text-pink-400 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0">2</span>
+                                <p class="text-sm text-slate-300">
+                                    <strong class="text-white">Menganalisis Jaring-Jaring:</strong> Menemukan dan membedakan susunan persegi yang membentuk jaring-jaring kubus sempurna.
+                                </p>
+                            </div>
+
+                            <div class="flex items-start gap-3 bg-slate-800/40 p-4 rounded-xl border border-slate-800">
+                                <span class="bg-emerald-500/10 text-emerald-400 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0">3</span>
+                                <p class="text-sm text-slate-300">
+                                    <strong class="text-white">Kemampuan Spasial:</strong> Menentukan letak sisi alas dan sisi tutup kubus jika ditekuk secara tepat.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950/40 border border-slate-800 p-4 rounded-xl flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center text-amber-400">
+                                <i class="fa-solid fa-circle-play"></i>
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                <strong class="text-amber-400">Petunjuk:</strong> Gunakan simulator 3D Assemblr di sisi kanan dengan cara menyentuh/mengklik layar untuk memutar bentuk kubus yang dilipat!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 2. URAIAN MATERI -->
+                    <div id="panel-materi" class="hidden space-y-5">
+                        <div class="bg-slate-800/40 p-4 rounded-2xl border border-slate-800 space-y-3">
+                            <h3 class="text-base font-bold text-white kids-font flex items-center gap-2">
+                                <span class="w-1.5 h-5 bg-indigo-500 rounded-full"></span>
+                                Sifat-Sifat Bangun Ruang Kubus
+                            </h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Kubus adalah bangun ruang istimewa yang memiliki karakteristik sebagai berikut:
+                            </p>
+                            <div class="grid grid-cols-3 gap-2 text-center">
+                                <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
+                                    <span class="block text-lg font-bold text-indigo-400 kids-font">6</span>
+                                    <span class="text-[11px] text-slate-400">Sisi Persegi</span>
+                                </div>
+                                <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
+                                    <span class="block text-lg font-bold text-pink-400 kids-font">12</span>
+                                    <span class="text-[11px] text-slate-400">Rusuk Sama</span>
+                                </div>
+                                <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
+                                    <span class="block text-lg font-bold text-emerald-400 kids-font">8</span>
+                                    <span class="text-[11px] text-slate-400">Titik Sudut</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h3 class="text-base font-bold text-white kids-font flex items-center gap-2">
+                                <span class="w-1.5 h-5 bg-pink-500 rounded-full"></span>
+                                Mengenal Pola Jaring-Jaring Kubus
+                            </h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Terdapat total <strong>11 pola</strong> jaring-jaring kubus yang dapat terbentuk. Ke-11 pola ini diklasifikasikan ke dalam 4 tipe utama:
+                            </p>
+
+                            <!-- Pola Accordion -->
+                            <div class="space-y-2">
+                                <div class="bg-slate-800/40 p-3 rounded-xl border border-slate-800 flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-xs font-bold text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-lg">Pola 1-4-1</span>
+                                        <span class="text-xs text-slate-300">Paling banyak digunakan (6 variasi)</span>
+                                    </div>
+                                    <i class="fa-solid fa-check text-emerald-400 text-xs"></i>
+                                </div>
+
+                                <div class="bg-slate-800/40 p-3 rounded-xl border border-slate-800 flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-xs font-bold text-pink-400 bg-pink-500/10 px-2.5 py-1 rounded-lg">Pola 2-3-1</span>
+                                        <span class="text-xs text-slate-300">Terdiri atas 3 variasi susunan</span>
+                                    </div>
+                                    <i class="fa-solid fa-check text-emerald-400 text-xs"></i>
+                                </div>
+
+                                <div class="bg-slate-800/40 p-3 rounded-xl border border-slate-800 flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-xs font-bold text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-lg">Pola 2-2-2</span>
+                                        <span class="text-xs text-slate-300">Pola berbentuk tangga (1 variasi)</span>
+                                    </div>
+                                    <i class="fa-solid fa-check text-emerald-400 text-xs"></i>
+                                </div>
+
+                                <div class="bg-slate-800/40 p-3 rounded-xl border border-slate-800 flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg">Pola 3-3</span>
+                                        <span class="text-xs text-slate-300">Pola berjejer simetris (1 variasi)</span>
+                                    </div>
+                                    <i class="fa-solid fa-check text-emerald-400 text-xs"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mini Interactive SVG Showcase -->
+                        <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 text-center space-y-3">
+                            <span class="text-xs text-slate-400 font-semibold uppercase">Contoh Visualisasi Pola 1-4-1</span>
+                            <div class="flex justify-center">
+                                <svg width="120" height="90" viewBox="0 0 120 90" class="text-indigo-400">
+                                    <!-- Row 1: 1 block -->
+                                    <rect x="45" y="5" width="20" height="20" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2" rx="2" />
+                                    <!-- Row 2: 4 blocks -->
+                                    <rect x="5" y="30" width="20" height="20" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2" rx="2" />
+                                    <rect x="30" y="30" width="20" height="20" fill="currentColor" fill-opacity="0.4" stroke="currentColor" stroke-width="2" rx="2" />
+                                    <rect x="55" y="30" width="20" height="20" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2" rx="2" />
+                                    <rect x="80" y="30" width="20" height="20" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2" rx="2" />
+                                    <!-- Row 3: 1 block -->
+                                    <rect x="55" y="55" width="20" height="20" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2" rx="2" />
+                                </svg>
+                            </div>
+                            <p class="text-xs text-slate-400">Jika ditekuk, warna yang lebih gelap dapat diset sebagai alas kubus.</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. EVALUASI (10 SOAL PG DENGAN 5 OPSI) -->
+                    <div id="panel-evaluasi" class="hidden space-y-5">
+                        
+                        <!-- Quiz Start Welcome Screen -->
+                        <div id="quiz-welcome" class="text-center py-6 space-y-4">
+                            <div class="w-16 h-16 bg-gradient-to-tr from-indigo-500 to-pink-500 text-white rounded-full flex items-center justify-center mx-auto text-2xl shadow-lg shadow-indigo-500/20">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <h3 class="text-lg font-bold text-white kids-font">Evaluasi Pemahaman Ruang</h3>
+                                <p class="text-sm text-slate-400">Asah kemampuan visual-spasialmu dengan kuis jaring-jaring kubus.</p>
+                            </div>
+                            <div class="bg-slate-950/40 p-4 rounded-xl border border-slate-800 text-left max-w-sm mx-auto space-y-2">
+                                <div class="flex items-center gap-2 text-xs text-slate-300">
+                                    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                                    <span>10 Soal Pilihan Ganda</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-xs text-slate-300">
+                                    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                                    <span>5 Pilihan Jawaban (A, B, C, D, E)</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-xs text-slate-300">
+                                    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                                    <span>Evaluasi & Nilai Instan</span>
+                                </div>
+                            </div>
+                            <button onclick="startQuiz()" class="px-6 py-3 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold rounded-xl transition-all duration-300 shadow-md shadow-indigo-500/20">
+                                Mulai Ujian Evaluasi
+                            </button>
+                        </div>
+
+                        <!-- Quiz Active Screen -->
+                        <div id="quiz-active" class="hidden space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold text-indigo-400 uppercase tracking-wider">Soal Ke-<span id="quiz-current-num">1</span> dari 10</span>
+                                <div class="flex items-center gap-2 bg-slate-950/40 px-3 py-1 rounded-lg border border-slate-800">
+                                    <i class="fa-solid fa-clock text-amber-400 text-xs"></i>
+                                    <span id="quiz-timer" class="text-xs font-mono text-slate-300">00:00</span>
+                                </div>
+                            </div>
+
+                            <!-- Progress Bar -->
+                            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div id="quiz-progress" class="bg-gradient-to-r from-indigo-500 to-pink-500 h-full transition-all duration-300" style="width: 10%"></div>
+                            </div>
+
+                            <!-- Area Soal (Question Card) -->
+                            <div class="bg-slate-850/80 p-5 rounded-2xl border border-slate-800 space-y-3">
+                                <!-- Dynamic Question Visual Aid If Required -->
+                                <div id="quiz-visual-aid" class="flex justify-center bg-slate-950/40 p-3 rounded-lg border border-slate-800/50 hidden">
+                                    <!-- Dynamic SVG injected here -->
+                                </div>
+                                <p id="quiz-question-text" class="text-sm font-semibold text-slate-200 leading-relaxed">
+                                    Memuat soal...
+                                </p>
+                            </div>
+
+                            <!-- Pilihan Jawaban (A - E) -->
+                            <div id="quiz-options" class="space-y-2">
+                                <!-- Options will be rendered dynamically here -->
+                            </div>
+
+                            <!-- Navigasi Soal -->
+                            <div class="flex items-center justify-between pt-2">
+                                <button id="quiz-prev-btn" onclick="prevQuestion()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-all disabled:opacity-50">
+                                    <i class="fa-solid fa-arrow-left mr-1.5"></i> Kembali
+                                </button>
+                                <button id="quiz-next-btn" onclick="nextQuestion()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition-all">
+                                    Selanjutnya <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Result Screen -->
+                        <div id="quiz-result" class="hidden text-center py-6 space-y-5">
+                            <div class="relative w-24 h-24 mx-auto">
+                                <div class="absolute inset-0 bg-indigo-500/10 rounded-full blur-xl"></div>
+                                <div class="w-24 h-24 bg-gradient-to-tr from-indigo-500 to-pink-500 text-white rounded-full flex items-center justify-center text-3xl shadow-lg relative z-10">
+                                    <i id="result-badge-icon" class="fa-solid fa-trophy"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-1">
+                                <h3 id="result-headline" class="text-lg font-bold text-white kids-font">Kerja Bagus!</h3>
+                                <p id="result-praise" class="text-sm text-slate-400">Kamu telah menyelesaikan seluruh evaluasi.</p>
+                            </div>
+
+                            <!-- Panel Skor -->
+                            <div class="grid grid-cols-3 gap-2 max-w-sm mx-auto">
+                                <div class="bg-slate-800/40 p-3.5 rounded-xl border border-slate-800">
+                                    <span class="block text-[10px] text-slate-500 font-bold uppercase">Nilai</span>
+                                    <span id="score-grade" class="text-xl font-bold text-white kids-font">0/100</span>
+                                </div>
+                                <div class="bg-slate-800/40 p-3.5 rounded-xl border border-slate-800">
+                                    <span class="block text-[10px] text-slate-500 font-bold uppercase">Benar</span>
+                                    <span id="score-correct" class="text-xl font-bold text-emerald-400 kids-font">0</span>
+                                </div>
+                                <div class="bg-slate-800/40 p-3.5 rounded-xl border border-slate-800">
+                                    <span class="block text-[10px] text-slate-500 font-bold uppercase">Durasi</span>
+                                    <span id="score-time" class="text-xl font-bold text-amber-400 kids-font">0s</span>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-2 max-w-xs mx-auto">
+                                <button onclick="restartQuiz()" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-indigo-600/20">
+                                    Ulangi Kuis
+                                </button>
+                                <button onclick="switchTab('materi')" class="flex-1 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-all">
+                                    Buka Materi
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Footer Penyusun di Bagian Kiri -->
+                <div class="p-3 bg-slate-950/80 border-t border-slate-800/80 flex items-center justify-between text-[10px] text-slate-500 px-6 shrink-0">
+                    <span>© 2026 AMINUDIN, S.Pd.I - SMAN 1 SINDANG</span>
+                    <span>Kabupaten Indramayu</span>
+                </div>
+            </section>
+
+            <!-- SEPARUH KANAN: Visualisasi 3D AR Assemblr Edu -->
+            <section class="w-1/2 bg-slate-950 flex flex-col relative">
+                
+                <!-- Sub-header Simulator -->
+                <div class="bg-slate-900/50 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between relative z-10">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <h3 class="text-xs font-bold text-slate-300 tracking-wide kids-font">3D AR SIMULATOR</h3>
+                    </div>
+                    <span class="bg-slate-800 text-indigo-400 text-[10px] font-bold px-2 py-0.5 rounded border border-indigo-500/20">
+                        Assemblr Edu Player
+                    </span>
+                </div>
+
+                <!-- Iframe Container Area -->
+                <div class="flex-grow w-full h-full relative overflow-hidden bg-[#0f172a]">
+                    
+                    <!-- Preloader / Loading Spinner -->
+                    <div id="assemblr-preloader" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/95 z-20 transition-opacity duration-700 pointer-events-none">
+                        <div class="relative flex items-center justify-center">
+                            <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-indigo-500"></div>
+                            <div class="absolute text-indigo-400 text-xs">
+                                <i class="fa-solid fa-cube"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-4 font-semibold tracking-wide">Menghubungkan ke Assemblr Edu...</p>
+                    </div>
+
+                    <!-- Iframe Assemblr Edu -->
+                    <iframe 
+                        id="assemblr-iframe"
+                        src="https://app-edu.assemblrworld.com/id/creation/-EYfLKfAhKZeG3bq5K87" 
+                        class="w-full h-full border-none relative z-10"
+                        allow="xr-spatial-tracking; autoplay; fullscreen" 
+                        onload="hidePreloader()">
+                    </iframe>
+                </div>
+
+                <!-- Tip Interaksi Simulator -->
+                <div class="bg-slate-900/60 p-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400 px-6 shrink-0">
+                    <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-hand-pointer text-indigo-400"></i>
+                        <span>Klik & seret pada panel di atas untuk memutar, mencubit untuk memperbesar kubus!</span>
+                    </span>
+                    <button onclick="reloadSimulator()" class="text-indigo-400 hover:text-indigo-300 font-bold flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-rotate-right text-[10px]"></i> Muat Ulang 3D
+                    </button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Script Utama Interaktivitas Mockup -->
+    <script>
+        // ==================== STATE MANAGEMENT ====================
+        let activeTab = 'tujuan';
+        let currentQuestionIdx = 0;
+        let selectedAnswers = Array(10).fill(null);
+        let quizTimerInterval = null;
+        let quizTimeSeconds = 0;
+
+        // ==================== DAFTAR 10 SOAL EVALUASI ====================
+        const databaseSoal = [
+            {
+                text: "Sebuah kubus memiliki berapa banyak bidang sisi persegi yang kongruen?",
+                options: ["4 sisi", "5 sisi", "6 sisi", "8 sisi", "12 sisi"],
+                correct: 2, // 6 sisi (Index 2)
+                visual: `<svg width="80" height="80" viewBox="0 0 100 100" class="text-indigo-400">
+                    <rect x="25" y="25" width="50" height="50" fill="none" stroke="currentColor" stroke-width="3" rx="2"/>
+                    <text x="50" y="55" fill="currentColor" font-weight="bold" font-size="12" text-anchor="middle">Sisi Kongruen</text>
+                </svg>`
+            },
+            {
+                text: "Manakah bangun datar berikut yang membentuk jaring-jaring kubus?",
+                options: ["Segitiga", "Persegi panjang", "Lingkaran", "Persegi", "Trapesium"],
+                correct: 3, // Persegi (Index 3)
+                visual: null
+            },
+            {
+                text: "Terdapat total berapa banyak macam variasi jaring-jaring kubus yang sah di dalam teori matematika?",
+                options: ["9 variasi", "10 variasi", "11 variasi", "12 variasi", "15 variasi"],
+                correct: 2, // 11 variasi (Index 2)
+                visual: null
+            },
+            {
+                text: "Pada tipe pola jaring-jaring kubus 1-4-1, berapa jumlah kotak persegi yang terletak di baris tengah terpanjang?",
+                options: ["1 kotak", "2 kotak", "3 kotak", "4 kotak", "5 kotak"],
+                correct: 3, // 4 kotak (Index 3)
+                visual: `<svg width="100" height="50" viewBox="0 0 120 60" class="text-pink-400">
+                    <rect x="10" y="20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" />
+                    <rect x="35" y="20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" />
+                    <rect x="60" y="20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" />
+                    <rect x="85" y="20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" />
+                </svg>`
+            },
+            {
+                text: "Jika suatu jaring-jaring kubus dilipat menjadi kubus padat, berapakah jumlah rusuk yang akan menyusun kubus tersebut?",
+                options: ["6 rusuk", "8 rusuk", "10 rusuk", "12 rusuk", "24 rusuk"],
+                correct: 3, // 12 rusuk (Index 3)
+                visual: null
+            },
+            {
+                text: "Perhatikan pola jaring-jaring 1-4-1 di bawah. Jika bidang nomor 2 diset sebagai ALAS kubus, bidang nomor manakah yang akan menjadi TUTUP atas kubus?",
+                options: ["Bidang 1", "Bidang 3", "Bidang 4", "Bidang 5", "Bidang 6"],
+                correct: 2, // Bidang 4 (Index 2)
+                visual: `<svg width="150" height="80" viewBox="0 0 150 80" class="text-indigo-400 font-bold">
+                    <rect x="40" y="5" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" />
+                    <text x="50" y="19" fill="currentColor" font-size="10" text-anchor="middle">1</text>
+                    
+                    <rect x="15" y="30" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" />
+                    <text x="25" y="44" fill="currentColor" font-size="10" text-anchor="middle">2</text>
+                    
+                    <rect x="40" y="30" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" />
+                    <text x="50" y="44" fill="currentColor" font-size="10" text-anchor="middle">3</text>
+                    
+                    <rect x="65" y="30" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" />
+                    <text x="75" y="44" fill="currentColor" font-size="10" text-anchor="middle">4</text>
+                    
+                    <rect x="90" y="30" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" />
+                    <text x="100" y="44" fill="currentColor" font-size="10" text-anchor="middle">5</text>
+                    
+                    <rect x="65" y="55" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" />
+                    <text x="75" y="69" fill="currentColor" font-size="10" text-anchor="middle">6</text>
+                </svg>`
+            },
+            {
+                text: "Dua sisi jaring-jaring kubus yang saling sejajar/berhadapan tidak boleh...",
+                options: [
+                    "Memiliki luas ukuran yang sama",
+                    "Saling menindih saat jaring-jaring dilipat",
+                    "Memiliki bentuk yang sama",
+                    "Terbuat dari bahan kertas yang sama",
+                    "Semua jawaban salah"
+                ],
+                correct: 1, // Saling menindih saat jaring-jaring dilipat (Index 1)
+                visual: null
+            },
+            {
+                text: "Pola jaring-jaring kubus yang menyerupai bentuk tangga bertingkat berundak merupakan jenis...",
+                options: ["Pola 1-4-1", "Pola 2-3-1", "Pola 2-2-2", "Pola 3-3", "Pola 1-1-4"],
+                correct: 2, // Pola 2-2-2 (Index 2)
+                visual: null
+            },
+            {
+                text: "Ada berapa pasang sisi sejajar yang dapat terbentuk pada sebuah kubus utuh?",
+                options: ["1 pasang", "2 pasang", "3 pasang", "4 pasang", "6 pasang"],
+                correct: 2, // 3 pasang (Index 2)
+                visual: null
+            },
+            {
+                text: "Berapakah jumlah keseluruhan titik sudut tajam pada sebuah kubus?",
+                options: ["4 titik sudut", "6 titik sudut", "8 titik sudut", "10 titik sudut", "12 titik sudut"],
+                correct: 2, // 8 titik sudut (Index 2)
+                visual: `<svg width="80" height="80" viewBox="0 0 100 100" class="text-indigo-400">
+                    <circle cx="20" cy="20" r="5" fill="currentColor" />
+                    <circle cx="80" cy="20" r="5" fill="currentColor" />
+                    <circle cx="20" cy="80" r="5" fill="currentColor" />
+                    <circle cx="80" cy="80" r="5" fill="currentColor" />
+                    <circle cx="40" cy="40" r="5" fill="currentColor" />
+                    <circle cx="100" cy="40" r="5" fill="currentColor" />
+                    <circle cx="40" cy="100" r="5" fill="currentColor" />
+                    <circle cx="100" cy="100" r="5" fill="currentColor" />
+                </svg>`
+            }
+        ];
+
+        // ==================== NAVIGASI TAB ====================
+        function switchTab(tabName) {
+            activeTab = tabName;
+
+            // Atur gaya tombol aktif/tidak aktif
+            const tabs = ['tujuan', 'materi', 'evaluasi'];
+            tabs.forEach(tab => {
+                const btn = document.getElementById(`tab-${tab}`);
+                if (tab === tabName) {
+                    btn.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 bg-indigo-600 text-white shadow-md shadow-indigo-600/20";
+                } else {
+                    btn.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 bg-slate-800 text-slate-400 hover:text-slate-200";
+                }
+            });
+
+            // Ganti konten visual di sebelah kiri
+            document.getElementById('panel-tujuan').classList.add('hidden');
+            document.getElementById('panel-materi').classList.add('hidden');
+            document.getElementById('panel-evaluasi').classList.add('hidden');
+
+            document.getElementById(`panel-${tabName}`).classList.remove('hidden');
+        }
+
+        // ==================== PRELOADER & SIMULATOR ====================
+        function hidePreloader() {
+            const preloader = document.getElementById('assemblr-preloader');
+            preloader.classList.add('opacity-0');
+            setTimeout(() => {
+                preloader.style.display = 'none';
+            }, 700);
+        }
+
+        function reloadSimulator() {
+            const iframe = document.getElementById('assemblr-iframe');
+            const preloader = document.getElementById('assemblr-preloader');
+            
+            // Tampilkan kembali preloader
+            preloader.style.display = 'flex';
+            preloader.classList.remove('opacity-0');
+            
+            // Reload iframe src
+            iframe.src = iframe.src;
+        }
+
+        // ==================== INTERAKSI EVALUASI / KUIS ====================
+        function startQuiz() {
+            document.getElementById('quiz-welcome').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+
+            currentQuestionIdx = 0;
+            selectedAnswers = Array(10).fill(null);
+            quizTimeSeconds = 0;
+
+            // Atur timer mundur/maju
+            clearInterval(quizTimerInterval);
+            quizTimerInterval = setInterval(() => {
+                quizTimeSeconds++;
+                const min = String(Math.floor(quizTimeSeconds / 60)).padStart(2, '0');
+                const sec = String(quizTimeSeconds % 60).padStart(2, '0');
+                document.getElementById('quiz-timer').textContent = `${min}:${sec}`;
+            }, 1000);
+
+            renderActiveQuestion();
+        }
+
+        function renderActiveQuestion() {
+            const q = databaseSoal[currentQuestionIdx];
+
+            // Tampilkan nomor soal & perbarui progress bar
+            document.getElementById('quiz-current-num').textContent = currentQuestionIdx + 1;
+            const progressPercent = ((currentQuestionIdx + 1) / 10) * 100;
+            document.getElementById('quiz-progress').style.width = `${progressPercent}%`;
+
+            // Tampilkan visual aid jika ada
+            const visualContainer = document.getElementById('quiz-visual-aid');
+            if (q.visual) {
+                visualContainer.innerHTML = q.visual;
+                visualContainer.classList.remove('hidden');
+            } else {
+                visualContainer.innerHTML = '';
+                visualContainer.classList.add('hidden');
+            }
+
+            // Teks Pertanyaan
+            document.getElementById('quiz-question-text').textContent = q.text;
+
+            // Muat Pilihan Jawaban
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            const alphabet = ['A', 'B', 'C', 'D', 'E'];
+
+            q.options.forEach((optText, index) => {
+                const isSelected = selectedAnswers[currentQuestionIdx] === index;
+                
+                const btn = document.createElement('button');
+                btn.onclick = () => selectOption(index);
+                btn.className = `w-full text-left p-3.5 rounded-xl text-xs md:text-sm border transition-all duration-200 flex items-center gap-3.5 ${
+                    isSelected 
+                    ? 'bg-indigo-600/20 border-indigo-500 text-white font-semibold ring-2 ring-indigo-500/30' 
+                    : 'bg-slate-800/40 border-slate-700/50 text-slate-300 hover:bg-slate-800 hover:border-slate-600'
+                }`;
+
+                btn.innerHTML = `
+                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ${
+                        isSelected 
+                        ? 'bg-indigo-500 text-white shadow-md' 
+                        : 'bg-slate-700 text-slate-300'
+                    }">${alphabet[index]}</span>
+                    <span>${optText}</span>
+                `;
+
+                optionsContainer.appendChild(btn);
+            });
+
+            // Atur tombol kembali/lanjut
+            const prevBtn = document.getElementById('quiz-prev-btn');
+            prevBtn.disabled = currentQuestionIdx === 0;
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            if (currentQuestionIdx === 9) {
+                nextBtn.innerHTML = 'Selesaikan <i class="fa-solid fa-check-circle ml-1"></i>';
+            } else {
+                nextBtn.innerHTML = 'Selanjutnya <i class="fa-solid fa-arrow-right ml-1"></i>';
+            }
+        }
+
+        function selectOption(optIndex) {
+            selectedAnswers[currentQuestionIdx] = optIndex;
+            renderActiveQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIdx > 0) {
+                currentQuestionIdx--;
+                renderActiveQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            // Validasi apakah siswa telah memilih jawaban sebelum lanjut
+            if (selectedAnswers[currentQuestionIdx] === null) {
+                showQuizToast("Ups! Pilih salah satu jawaban terlebih dahulu ya!");
+                return;
+            }
+
+            if (currentQuestionIdx < 9) {
+                currentQuestionIdx++;
+                renderActiveQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(quizTimerInterval);
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+
+            // Hitung hasil ujian
+            let correctCount = 0;
+            databaseSoal.forEach((q, idx) => {
+                if (selectedAnswers[idx] === q.correct) {
+                    correctCount++;
+                }
+            });
+
+            const finalGrade = correctCount * 10;
+            
+            // Ambil waktu pengerjaan
+            const min = Math.floor(quizTimeSeconds / 60);
+            const sec = quizTimeSeconds % 60;
+            const timeStr = min > 0 ? `${min}m ${sec}s` : `${sec}s`;
+
+            // Suntik data ke UI hasil
+            document.getElementById('score-grade').textContent = `${finalGrade}/100`;
+            document.getElementById('score-correct').textContent = correctCount;
+            document.getElementById('score-time').textContent = timeStr;
+
+            // Atur gaya penulisan apresiasi hasil
+            const iconEl = document.getElementById('result-badge-icon');
+            const headlineEl = document.getElementById('result-headline');
+            const praiseEl = document.getElementById('result-praise');
+
+            if (finalGrade >= 70) {
+                iconEl.className = "fa-solid fa-trophy text-amber-400";
+                headlineEl.textContent = "Luar Biasa! Kamu Lulus!";
+                praiseEl.textContent = "Sangat bagus! Pemahaman spasial jaring-jaring kubusmu sudah sangat matang.";
+            } else {
+                iconEl.className = "fa-solid fa-star-half-stroke text-indigo-400";
+                headlineEl.textContent = "Terus Semangat Belajar!";
+                praiseEl.textContent = "Masih ada sedikit kesalahan. Coba ulangi kuis & putar simulator 3D lagi!";
+            }
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+
+        // Custom notification helper
+        function showQuizToast(message) {
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-10 left-1/4 transform -translate-x-1/2 bg-indigo-600 border border-indigo-400 text-white font-bold text-xs py-2.5 px-4 rounded-xl shadow-2xl z-50 animate-bounce";
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
